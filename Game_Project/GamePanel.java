@@ -10,6 +10,7 @@ public class GamePanel extends JPanel {
 
     private Image background;
     private IICT iict;
+    private Student student;
 
     private final int GAME_WIDTH = 1000;
     private final int GAME_HEIGHT = 560;
@@ -18,10 +19,10 @@ public class GamePanel extends JPanel {
         ImageIcon icon = new ImageIcon("E:\\Java\\Game_Project\\Images\\ground.jpeg");
         background = icon.getImage();
         iict = new IICT();
-    
+        student = new Student();
 
         iict.setPosition(306, 14);
-       
+        student.setPosition(450, 120);
     }
 
     @Override
@@ -43,6 +44,8 @@ public class GamePanel extends JPanel {
         g2.scale(scaleX, scaleY);
 
         iict.draw(g2, this);
+
+        student.draw(g2, this);
 
         g2.dispose();
     }
